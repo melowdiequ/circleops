@@ -57,23 +57,33 @@ function WizardAssistant() {
         return payload;
       })
       .then((data) => {
+        let responseText = data.response;
+        if (responseText.includes("offline sandbox mode") || responseText.includes("no live Gemini API key configured")) {
+          responseText = `AI features are currently disabled because no Gemini API key is configured. Core CircleOps features are still available.
+
+AI suggestions should be reviewed by an officer before use.`;
+        }
         setMessages((prev) => [
           ...prev,
           {
             id: `msg-${Date.now()}-assistant`,
             role: 'assistant',
-            text: data.response
+            text: responseText
           }
         ]);
         setSending(false);
       })
       .catch((err) => {
+        let errorText = err.message;
+        if (errorText.includes("API key") || errorText.includes("GEMINI_API_KEY")) {
+          errorText = "AI features are currently disabled because no Gemini API key is configured. Core CircleOps features are still available.";
+        }
         setMessages((prev) => [
           ...prev,
           {
             id: `msg-${Date.now()}-error`,
             role: 'assistant',
-            text: `System Alert: ${err.message}`
+            text: `System Alert: ${errorText}\n\nAI suggestions should be reviewed by an officer before use.`
           }
         ]);
         setSending(false);
@@ -162,7 +172,7 @@ function WizardAssistant() {
 
               {/* Timestamp and source identifier */}
               <span className="block text-[9px] text-gray-500 font-mono px-1">
-                {m.role === 'user' ? 'Officer' : 'Gemini Sandbox Core'}
+                {m.role === 'user' ? 'Officer' : 'CircleOps Assistant'}
               </span>
             </div>
           </div>

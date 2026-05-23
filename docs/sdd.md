@@ -261,7 +261,7 @@ All endpoints are prefixed with `/api`. Payload schemas and outputs are detailed
     ```
 
 ### Assistant Routes
-*   `POST /api/assistant/chat` - Generic chatbot interface. Receives user message history and returns conversational responses from Gemini.
+*   `POST /api/ai/chat` - Generic chatbot interface. Receives user message history and returns conversational responses from Gemini.
 
 ---
 

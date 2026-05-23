@@ -5,10 +5,11 @@ const fs = require('fs');
 
 dotenv.config();
 
-// Resolve the database path relative to the server root
-const dbPath = process.env.DATABASE_PATH 
-  ? path.resolve(__dirname, '..', process.env.DATABASE_PATH)
-  : path.resolve(__dirname, '..', 'config', 'circleops.sqlite');
+// Resolve the database path dynamically (supporting both absolute and relative paths)
+const rawDbPath = process.env.DB_PATH || process.env.DATABASE_PATH || './database/circleops.sqlite';
+const dbPath = path.isAbsolute(rawDbPath)
+  ? rawDbPath
+  : path.resolve(__dirname, '..', rawDbPath);
 
 // Ensure target directory exists
 const dbDir = path.dirname(dbPath);

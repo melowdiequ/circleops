@@ -41,7 +41,8 @@ async function generateApplicantSummary(name, phone, resumeUrl, answers) {
   }
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    console.log('Using Gemini model: gemini-flash-latest');
+    const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
     
     const prompt = `You are an operations assistant for Wizards' Circle, a professional student organization.
 Provide a professional candidate evaluation summary for an applicant with the following details:
@@ -80,8 +81,9 @@ async function generateOnboardingPlan(name, committee) {
   }
 
   try {
+    console.log('Using Gemini model: gemini-flash-latest');
     const model = genAI.getGenerativeModel({ 
-      model: 'gemini-1.5-flash',
+      model: 'gemini-flash-latest',
       generationConfig: { responseMimeType: 'application/json' }
     });
 
@@ -121,8 +123,9 @@ async function generateProjectBreakdown(projectName, description) {
   }
 
   try {
+    console.log('Using Gemini model: gemini-flash-latest');
     const model = genAI.getGenerativeModel({
-      model: 'gemini-1.5-flash',
+      model: 'gemini-flash-latest',
       generationConfig: { responseMimeType: 'application/json' }
     });
 
@@ -162,7 +165,8 @@ If you're facing any blockers or need additional support from the team, please l
   }
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    console.log('Using Gemini model: gemini-flash-latest');
+    const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
 
     const prompt = `You are an operations helper for Wizards' Circle, a student organization.
 Draft a polite, encouraging, and friendly Slack/Discord reminder message for an overdue task:
@@ -202,7 +206,8 @@ How can I help you coordinate our recruitment, onboarding, projects, or tasks to
   }
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    console.log('Using Gemini model: gemini-flash-latest');
+    const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
     
     // Convert custom history object array to Gemini format
     const contents = [];
@@ -210,7 +215,7 @@ How can I help you coordinate our recruitment, onboarding, projects, or tasks to
     // Add system instruction context
     contents.push({
       role: 'user',
-      parts: [{ text: "You are the CircleOps Wizard Assistant, a helpful AI operations helper for Wizards' Circle (a student organization). You help officers draft emails, organize events, structure projects, and manage administrative task loads. Adopt a supportive, collaborative, and subtly magical tone (e.g. referencing circles, team alchemy, and organizing spells) but remain professional. Do not refer to database IDs. End all responses with: '*AI suggestions should be reviewed by an officer before use.*'" }]
+      parts: [{ text: "You are the CircleOps Wizard Assistant, a helpful AI operations helper for Wizards' Circle (a student organization). You help officers draft emails, organize events, structure projects, and manage administrative task loads. Adopt a supportive, collaborative, and subtly magical tone (e.g. referencing circles, team alchemy, and organizing spells) but remain professional. Do not refer to database IDs. STRICT RULES: You must only answer questions directly related to Wizards' Circle operations, recruitment, onboarding, projects, events, tasks, and student org coordination. If a user asks an unrelated question (such as general knowledge, programming other systems, math, non-org creative writing, etc.), you must politely refuse and explain that you are specialized only in Wizards' Circle operations. End all responses with: '*AI suggestions should be reviewed by an officer before use.*'" }]
     });
     contents.push({
       role: 'model',

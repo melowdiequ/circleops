@@ -56,6 +56,42 @@ npm run dev
 
 ---
 
+## Production Deployment
+
+### Backend (Render Deployment)
+1. **Web Service Setup**:
+   - Repository base: Root repository.
+   - Root Directory: `server` (or run from root with prefix).
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+2. **Environment Variables**:
+   - `PORT`: Managed by Render.
+   - `CLIENT_URL`: The deployed Vercel frontend URL (e.g. `https://circleops.vercel.app`).
+   - `GEMINI_API_KEY`: Your secure Google Gemini API key.
+   - `DB_PATH`: Dynamic absolute path to sqlite file. (If using Render's persistent disk, mount a volume at `/data` and set `DB_PATH=/data/circleops.sqlite`).
+3. **Database Seeding**:
+   - Access Render shell console and run:
+     ```bash
+     npm run db:seed
+     ```
+
+### Frontend (Vercel Deployment)
+1. **Project Setup**:
+   - Framework Preset: `Vite`.
+   - Root Directory: `client`.
+   - Build Command: `npm run build`
+   - Output Directory: `dist`.
+2. **Environment Variables**:
+   - `VITE_API_BASE_URL`: Set to your deployed Render service endpoint + `/api` (e.g. `https://circleops-backend.onrender.com/api`).
+
+### Deployment Testing Checklist
+- [ ] Confirm Render backend health check returns `status: "healthy"` at `/api/health`.
+- [ ] Verify CORS allows API access from the Vercel origin.
+- [ ] Confirm that Gemini queries succeed and do not expose API keys in Vercel browser logs.
+- [ ] Confirm that database state persists across server spins.
+
+---
+
 ## Expected Project Structure
 ```text
 wizards-circle/
